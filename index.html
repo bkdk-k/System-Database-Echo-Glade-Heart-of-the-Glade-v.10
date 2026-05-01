@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Heart of the Glade System</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@300;400;600&family=Orbitron:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+body {
+  margin: 0;
+  font-family: Rajdhani, sans-serif;
+  background: radial-gradient(circle at top, #0b1b2a, #02030a);
+  color: #d7fff6;
+}
+
+/* ===== LOADER ===== */
+#loader {
+  position: fixed;
+  inset: 0;
+  background: #02030a;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  font-family: Orbitron;
+  z-index: 9999;
+}
+
+#loader h1 {
+  color: #7fffe6;
+  letter-spacing: 4px;
+  margin-bottom: 10px;
+}
+
+#bootText {
+  opacity: 0.8;
+}
+
+.bar {
+  width: 280px;
+  height: 2px;
+  background: #111;
+  margin-top: 15px;
+  overflow: hidden;
+}
+
+.bar::after {
+  content: "";
+  display: block;
+  width: 40%;
+  height: 100%;
+  background: #00ffd5;
+  animation: load 2s infinite;
+}
+
+@keyframes load {
+  0% { transform: translateX(-120%); }
+  100% { transform: translateX(300%); }
+}
+
+/* ===== MAIN ===== */
+#main {
+  display: none;
+  padding: 20px;
+}
+
+/* HEADER */
+.title {
+  text-align: center;
+  font-family: Orbitron;
+  font-size: 28px;
+  color: #7fffe6;
+  margin-top: 20px;
+  letter-spacing: 4px;
+}
+
+.subtitle {
+  text-align: center;
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+/* TABS */
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab {
+  padding: 6px 12px;
+  border: 1px solid rgba(0,255,220,0.4);
+  cursor: pointer;
+  border-radius: 8px;
+}
+
+/* SECTIONS */
+.section {
+  display: none;
+  max-width: 900px;
+  margin: auto;
+}
+
+.active {
+  display: block;
+}
+
+/* BOX */
+.box {
+  border: 1px solid rgba(0,255,220,0.3);
+  background: rgba(0,255,220,0.05);
+  padding: 15px;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* MISSIONS */
+.mission {
+  border-left: 2px solid #00ffd5;
+  padding: 10px;
+  margin-top: 10px;
+}
+
+/* DIALOGUE */
+#dialogue {
+  position: fixed;
+  bottom: 20px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80%;
+  max-width: 600px;
+  background: rgba(0,0,0,0.75);
+  border: 1px solid #00ffd5;
+  padding: 10px;
+  display: none;
+  cursor: pointer;
+}
+
+#speaker {
+  font-family: Orbitron;
+  color: #7fffe6;
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <h1>HEART OF THE GLADE SYSTEM</h1>
+  <div id="bootText">INITIALIZING...</div>
+  <div class="bar"></div>
+</div>
+
+<!-- MAIN -->
+<div id="main">
+
+<div class="title">HEART OF THE GLADE SYSTEM</div>
+<div class="subtitle">AETHER CORE INTERFACE ONLINE</div>
+
+<div class="tabs">
+  <div class="tab" onclick="show('profile')">PROFILE</div>
+  <div class="tab" onclick="show('missions')">MISSIONS</div>
+  <div class="tab" onclick="show('compat')">COMPATIBILITY</div>
+</div>
+
+<!-- PROFILE -->
+<div id="profile" class="section active">
+  <div class="box">
+    <h2>DEKU_PLAYER</h2>
+    <p>Status: ACTIVE</p>
+  </div>
+</div>
+
+<!-- MISSIONS -->
+<div id="missions" class="section">
+  <div class="box"><h2>LIVE MISSIONS</h2></div>
+  <div class="mission">Sync Core Data</div>
+  <div class="mission">Investigate Signal</div>
+</div>
+
+<!-- COMPATIBILITY -->
+<div id="compat" class="section">
+  <div class="box">
+    <h2>💠 COMPATIBILITY</h2>
+
+    <div class="mission">💥 Bakugo — HIGH SYNC</div>
+    <div class="mission">❄️ Shoto — HIGH SYNC</div>
+    <div class="mission">⚙️ Kirishima — MED SYNC</div>
+    <div class="mission">⚡ Kaminari — MED SYNC</div>
+
+  </div>
+</div>
+
+</div>
+
+<!-- DIALOGUE -->
+<div id="dialogue">
+  <div id="speaker"></div>
+  <div id="text"></div>
+</div>
+
+<script>
+
+/* ===== BOOT FIX (GUARANTEED STOP) ===== */
+const boot = [
+  "INITIALIZING CORE",
+  "SYNCING HERO DATA",
+  "LOADING SYSTEM",
+  "WELCOME DEKU_PLAYER"
+];
+
+let i = 0;
+const bootText = document.getElementById("bootText");
+
+const interval = setInterval(() => {
+  bootText.innerText = boot[i];
+  i++;
+
+  if (i >= boot.length) {
+    clearInterval(interval);
+
+    setTimeout(() => {
+      document.getElementById("loader").style.display = "none";
+      document.getElementById("main").style.display = "block";
+
+      startDialogue([
+        {s:"SYSTEM",t:"Heart of the Glade System online."},
+        {s:"SYSTEM",t:"All modules active."}
+      ]);
+
+    }, 800);
+  }
+}, 900);
+
+/* ===== NAV ===== */
+function show(id){
+  document.querySelectorAll(".section").forEach(s=>s.classList.remove("active"));
+  document.getElementById(id).classList.add("active");
+}
+
+/* ===== DIALOGUE ===== */
+function startDialogue(lines){
+  const box=document.getElementById("dialogue");
+  const s=document.getElementById("speaker");
+  const t=document.getElementById("text");
+
+  box.style.display="block";
+
+  let i=0;
+
+  function next(){
+    if(i>=lines.length){
+      box.style.display="none";
+      return;
+    }
+
+    s.innerText=lines[i].s;
+    t.innerText="";
+
+    let x=0;
+    const typing=setInterval(()=>{
+      t.innerText+=lines[i].t[x++];
+      if(x>=lines[i].t.length) clearInterval(typing);
+    },30);
+
+    i++;
+  }
+
+  box.onclick=next;
+  next();
+}
+
+</script>
+
+</body>
+</html>
